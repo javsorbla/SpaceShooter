@@ -13,8 +13,22 @@ public class TwinBee : MonoBehaviour
     [SerializeField] InputActionReference shot;
     [SerializeField] InputActionReference bomb;
 
+    [Header("Movement")]
+    [SerializeField] private float speed = 10f;
+    [SerializeField] private float screenPadding = 0.5f;
+
+    private Health health;
+    private Camera mainCamera;
+
     Vector2 rawMovement;
     bool mustShot;
+
+    private void Awake()
+    {
+        health = GetComponent<Health>();
+        mainCamera = Camera.main;
+    }
+
 
     private void OnEnable()
     {
@@ -27,6 +41,9 @@ public class TwinBee : MonoBehaviour
         move.action.canceled += OnMove;
 
         shot.action.started += OnShot;
+
+        health.OnDied += () => GameManager.Instance.TriggerGameOver();
+        health.OnDied += HandleDeath;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -36,14 +53,16 @@ public class TwinBee : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
         if (mustShot)
         {
             mustShot = false;
             Instantiate(shotPrefab, shotPosition.position, Quaternion.identity);
         }
-        transform.position += (Vector3) (rawMovement * 10f) * Time.deltaTime;
+
+        transform.position += (Vector3)(rawMovement * speed) * Time.deltaTime;
+        ClampToScreen();
     }
 
     private void OnDisable()
@@ -57,6 +76,8 @@ public class TwinBee : MonoBehaviour
         move.action.canceled -= OnMove;
 
         shot.action.started -= OnShot;
+
+        health.OnDied -= HandleDeath;
     }
 
     private void OnMove(InputAction.CallbackContext context)
@@ -67,5 +88,22 @@ public class TwinBee : MonoBehaviour
     private void OnShot(InputAction.CallbackContext context)
     {
         mustShot = true;
+    }
+
+    private void ClampToScreen()
+    {
+        Vector3 min = mainCamera.ViewportToWorldPoint(new Vector3(0, 0, 0));
+        Vector3 max = mainCamera.ViewportToWorldPoint(new Vector3(1, 1, 0));
+
+        Vector3 pos = transform.position;
+        pos.x = Mathf.Clamp(pos.x, min.x + screenPadding, max.x - screenPadding);
+        pos.y = Mathf.Clamp(pos.y, min.y + screenPadding, max.y - screenPadding);
+        transform.position = pos;
+    }
+
+    private void HandleDeath()
+    {
+        GameManager.Instance.TriggerGameOver();
+        gameObject.SetActive(false);
     }
 }

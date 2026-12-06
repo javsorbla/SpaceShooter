@@ -4,15 +4,27 @@ public class Shot : MonoBehaviour
 {
     [SerializeField] private float speed = 20f;
     [SerializeField] private float lifeTime = 5f;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private int damage = 1;
+    [SerializeField] private string targetTag = "Enemy";
+
+    private void Start()
     {
-        Destroy(this.gameObject, lifeTime);
+        Destroy(gameObject, lifeTime);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        transform.position += Vector3.up * Time.deltaTime * speed;
+        transform.position += Vector3.up * speed * Time.deltaTime;
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (!other.CompareTag(targetTag)) return;
+
+        if (other.TryGetComponent(out Health health))
+        {
+            health.TakeDamage(damage);
+        }
+        Destroy(gameObject);
     }
 }
