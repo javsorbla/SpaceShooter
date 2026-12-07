@@ -17,11 +17,16 @@ public class TwinBee : MonoBehaviour
     [SerializeField] private float speed = 10f;
     [SerializeField] private float screenPadding = 0.5f;
 
+    [Header("Combat")]
+    [SerializeField] private int contactDamage = 1; // damage inflicted to enemy on contact
+
     private Health health;
     private Camera mainCamera;
 
     Vector2 rawMovement;
     bool mustShot;
+
+    public int ContactDamage => contactDamage;
 
     private void Awake()
     {
@@ -42,7 +47,6 @@ public class TwinBee : MonoBehaviour
 
         shot.action.started += OnShot;
 
-        health.OnDied += () => GameManager.Instance.TriggerGameOver();
         health.OnDied += HandleDeath;
     }
 
@@ -105,5 +109,17 @@ public class TwinBee : MonoBehaviour
     {
         GameManager.Instance.TriggerGameOver();
         gameObject.SetActive(false);
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.TryGetComponent(out Enemy enemy))
+        {
+            health.TakeDamage(enemy.ContactDamage);
+        }
+        else if (other.TryGetComponent(out Shot shot) && CompareTag(shot.TargetTag))
+        {
+            health.TakeDamage(shot.Damage);
+        }
     }
 }

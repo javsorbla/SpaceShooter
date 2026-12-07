@@ -6,9 +6,13 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float speed = 3f;
     [SerializeField] private float lifetime = 10f;
     [SerializeField] private int scoreValue = 100;
-    [SerializeField] private int contactDamage = 1;
+    
+    [Header("Combat")]
+    [SerializeField] private int contactDamage = 1; // damage inflicted to player on contact
 
     private Health health;
+
+    public int ContactDamage => contactDamage;
 
     private void Awake()
     {
@@ -36,19 +40,14 @@ public class Enemy : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("Hola");
-        if (!other.CompareTag("Player"))
+        if (other.TryGetComponent(out TwinBee player))
         {
-            Debug.Log("No salgas pls");
+            health.TakeDamage(player.ContactDamage);
         }
-
-
-        if (other.TryGetComponent(out Health playerHealth))
+        else if (other.TryGetComponent(out Shot shot) && CompareTag(shot.TargetTag))
         {
-            playerHealth.TakeDamage(contactDamage);
-            Debug.Log("Choque jugador");
+            health.TakeDamage(shot.Damage);
         }
-        Destroy(gameObject);
     }
 
     private void HandleDeath()

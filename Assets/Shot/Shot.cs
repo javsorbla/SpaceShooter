@@ -7,6 +7,9 @@ public class Shot : MonoBehaviour
     [SerializeField] private int damage = 1;
     [SerializeField] private string targetTag = "Enemy";
 
+    public int Damage => damage;
+    public string TargetTag => targetTag;
+
     private void Start()
     {
         Destroy(gameObject, lifeTime);
@@ -21,10 +24,6 @@ public class Shot : MonoBehaviour
     {
         if (!other.CompareTag(targetTag)) return;
 
-        if (other.TryGetComponent(out Health health))
-        {
-            health.TakeDamage(damage);
-        }
         Destroy(gameObject);
     }
 }
