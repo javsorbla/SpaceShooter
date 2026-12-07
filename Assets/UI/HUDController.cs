@@ -1,0 +1,39 @@
+using TMPro;
+using UnityEngine;
+
+public class HUDController : MonoBehaviour
+{
+    [SerializeField] private Health playerHealth;
+    [SerializeField] private TMP_Text scoreText;
+    [SerializeField] private TMP_Text livesText;
+
+    private void OnEnable()
+    {
+        GameManager.OnScoreChanged += UpdateScore;
+        playerHealth.OnHealthChanged += UpdateLives;
+    }
+
+    private void OnDisable()
+    {
+        GameManager.OnScoreChanged -= UpdateScore;
+
+        if (playerHealth != null)
+            playerHealth.OnHealthChanged -= UpdateLives;
+    }
+
+    private void Start()
+    {
+        UpdateScore(GameManager.Instance.Score);
+        UpdateLives(playerHealth.CurrentHealth, playerHealth.MaxHealth);
+    }
+
+    private void UpdateScore(int score)
+    {
+        scoreText.text = $"SCORE: {score}";
+    }
+
+    private void UpdateLives(int current, int max)
+    {
+        livesText.text = $"LIVES: {current}";
+    }
+}

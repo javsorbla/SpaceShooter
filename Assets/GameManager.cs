@@ -8,8 +8,8 @@ public class GameManager : MonoBehaviour
     public int Score { get; private set; }
     public bool IsGameOver { get; private set; }
 
-    public event Action<int> OnScoreChanged;
-    public event Action OnGameOver;
+    public static event Action<int> OnScoreChanged;
+    public static event Action OnGameOver;
 
     private void Awake()
     {
