@@ -3,19 +3,39 @@ using UnityEngine;
 
 public class EnemyInstantiator : MonoBehaviour
 {
-    [SerializeField] GameObject enemyPrefab;
+    [SerializeField] private GameObject enemyPrefab;
 
-    [SerializeField] Transform topLeft;
-    [SerializeField] Transform bottomRight;
+    [SerializeField] private Transform topLeft;
+    [SerializeField] private Transform bottomRight;
 
-    [SerializeField] float timeBetweenEnemies = 2f;
-    
-    void Start()
+    [SerializeField] private float timeBetweenEnemies = 2f;
+
+    private Coroutine spawnRoutine;
+
+    private void OnEnable()
     {
-        StartCoroutine(InstantiateCoroutine());
+        GameManager.OnGameOver += StopSpawning;
     }
 
-    IEnumerator InstantiateCoroutine()
+    private void OnDisable()
+    {
+        GameManager.OnGameOver -= StopSpawning;
+    }
+
+    private void Start()
+    {
+        spawnRoutine = StartCoroutine(InstantiateCoroutine());
+    }
+
+    private void StopSpawning()
+    {
+        if (spawnRoutine == null) return;
+
+        StopCoroutine(spawnRoutine);
+        spawnRoutine = null;
+    }
+
+    private IEnumerator InstantiateCoroutine()
     {
         while (true)
         {
@@ -24,9 +44,9 @@ public class EnemyInstantiator : MonoBehaviour
             float randX = Random.Range(topLeft.position.x, bottomRight.position.x);
             float randY = Random.Range(topLeft.position.y, bottomRight.position.y);
 
-            Vector3 instantationPosition = new Vector3(randX, randY, 0f);
+            Vector3 instantiationPosition = new Vector3(randX, randY, 0f);
 
-            Instantiate(enemyPrefab, instantationPosition, Quaternion.identity);
+            Instantiate(enemyPrefab, instantiationPosition, Quaternion.identity);
         }
     }
 }

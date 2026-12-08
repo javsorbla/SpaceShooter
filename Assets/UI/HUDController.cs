@@ -10,15 +10,15 @@ public class HUDController : MonoBehaviour
     private void OnEnable()
     {
         GameManager.OnScoreChanged += UpdateScore;
+        GameManager.OnGameOver += HideHUD;
         playerHealth.OnHealthChanged += UpdateLives;
     }
 
     private void OnDisable()
     {
         GameManager.OnScoreChanged -= UpdateScore;
-
-        if (playerHealth != null)
-            playerHealth.OnHealthChanged -= UpdateLives;
+        GameManager.OnGameOver -= HideHUD;
+        playerHealth.OnHealthChanged -= UpdateLives;
     }
 
     private void Start()
@@ -35,5 +35,11 @@ public class HUDController : MonoBehaviour
     private void UpdateLives(int current, int max)
     {
         livesText.text = $"LIVES: {current}";
+    }
+
+    private void HideHUD()
+    {
+        scoreText.gameObject.SetActive(false);
+        livesText.gameObject.SetActive(false);
     }
 }

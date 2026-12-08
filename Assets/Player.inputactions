@@ -3,7 +3,7 @@
     "name": "Player",
     "maps": [
         {
-            "name": "TwinBee",
+            "name": "Player",
             "id": "be1c5221-08a7-4587-bdf5-38b8730185c2",
             "actions": [
                 {
@@ -30,6 +30,16 @@
                     "name": "Bomb",
                     "type": "Button",
                     "id": "325b01d2-2c10-438a-bc0c-0f69a3db67d2",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Pause",
+                    "type": "Button",
+                    "id": "41c699f2-4d25-4e12-8bda-06d831a81b90",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -145,6 +155,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "Bomb",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "87c80a64-0fa8-4830-b673-13d48f0af1fc",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "438c0caf-d0bb-4c3c-b6eb-529adebe9710",
+                    "path": "<Gamepad>/start",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

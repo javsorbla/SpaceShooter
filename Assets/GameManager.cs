@@ -7,9 +7,11 @@ public class GameManager : MonoBehaviour
 
     public int Score { get; private set; }
     public bool IsGameOver { get; private set; }
+    public bool IsPaused { get; private set; }
 
     public static event Action<int> OnScoreChanged;
     public static event Action OnGameOver;
+    public static event Action<bool> OnPauseChanged;
 
     private void Awake()
     {
@@ -19,6 +21,14 @@ public class GameManager : MonoBehaviour
             return;
         }
         Instance = this;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance != this) return;
+
+        Instance = null;
+        Time.timeScale = 1f;
     }
 
     public void AddScore(int amount)
@@ -33,5 +43,14 @@ public class GameManager : MonoBehaviour
         if (IsGameOver) return;
         IsGameOver = true;
         OnGameOver?.Invoke();
+    }
+
+    public void SetPaused(bool paused)
+    {
+        if (IsGameOver || IsPaused == paused) return;
+
+        IsPaused = paused;
+        Time.timeScale = paused ? 0f : 1f;
+        OnPauseChanged?.Invoke(paused);
     }
 }

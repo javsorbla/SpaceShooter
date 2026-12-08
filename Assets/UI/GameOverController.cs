@@ -1,11 +1,13 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class GameOverController : MonoBehaviour
 {
     [SerializeField] private GameObject panel;
     [SerializeField] private TMP_Text finalScoreText;
+
+    private string gameSceneName = "Game";
+    private string mainMenuSceneName = "MainMenu";
 
     private void OnEnable()
     {
@@ -17,16 +19,19 @@ public class GameOverController : MonoBehaviour
         GameManager.OnGameOver -= Show;
     }
 
+    public void Restart()
+    {
+        SceneTransition.Instance.LoadScene(gameSceneName);
+    }
+
+    public void QuitToMenu()
+    {
+        SceneTransition.Instance.LoadScene(mainMenuSceneName);
+    }
+
     private void Show()
     {
         finalScoreText.text = $"FINAL SCORE: {GameManager.Instance.Score}";
         panel.SetActive(true);
-    }
-
-    // Asignar al OnClick del RestartButton
-    public void Restart()
-    {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

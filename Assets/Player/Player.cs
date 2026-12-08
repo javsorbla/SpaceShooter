@@ -91,6 +91,7 @@ public class TwinBee : MonoBehaviour
 
     private void OnShot(InputAction.CallbackContext context)
     {
+        if (GameManager.Instance.IsPaused) return;
         mustShot = true;
     }
 
