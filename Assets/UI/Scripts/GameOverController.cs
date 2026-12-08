@@ -5,6 +5,7 @@ public class GameOverController : MonoBehaviour
 {
     [SerializeField] private GameObject panel;
     [SerializeField] private TMP_Text finalScoreText;
+    [SerializeField] private AudioClip gameOverClip;
 
     private string gameSceneName = "Game";
     private string mainMenuSceneName = "MainMenu";
@@ -32,6 +33,7 @@ public class GameOverController : MonoBehaviour
     private void Show()
     {
         finalScoreText.text = $"FINAL SCORE: {GameManager.Instance.Score}";
+        AudioManager.Instance.PlaySfx(gameOverClip);
         panel.SetActive(true);
     }
 }

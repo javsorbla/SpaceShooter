@@ -277,6 +277,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &177149188
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 177149189}
+  - component: {fileID: 177149190}
+  m_Layer: 0
+  m_Name: SceneMusic
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &177149189
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 177149188}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 410.6022, y: 237.13054, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &177149190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 177149188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6bffb5adcb6bad41a2d5ebf774ad6c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneMusic
+  musicClip: {fileID: 8300000, guid: d2d51238c35517d4aaa7bb725e94d0f8, type: 3}
 --- !u!1 &228066229
 GameObject:
   m_ObjectHideFlags: 0
@@ -289,6 +334,7 @@ GameObject:
   - component: {fileID: 228066233}
   - component: {fileID: 228066232}
   - component: {fileID: 228066231}
+  - component: {fileID: 228066234}
   m_Layer: 5
   m_Name: RestartButton
   m_TagString: Untagged
@@ -410,6 +456,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 228066229}
   m_CullTransparentMesh: 1
+--- !u!114 &228066234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 228066229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7578bc311e5e18a4cbc05f086268a472, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSound
 --- !u!1 &346257137
 GameObject:
   m_ObjectHideFlags: 0
@@ -461,6 +519,7 @@ GameObject:
   - component: {fileID: 477453120}
   - component: {fileID: 477453119}
   - component: {fileID: 477453118}
+  - component: {fileID: 477453121}
   m_Layer: 5
   m_Name: MenuButton
   m_TagString: Untagged
@@ -582,6 +641,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 477453116}
   m_CullTransparentMesh: 1
+--- !u!114 &477453121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 477453116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7578bc311e5e18a4cbc05f086268a472, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSound
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1180,6 +1251,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameOverController
   panel: {fileID: 105212601}
   finalScoreText: {fileID: 1930635794}
+  gameOverClip: {fileID: 8300000, guid: f450cff1231fa884ea2f7b190cb5200a, type: 3}
 --- !u!114 &705646285
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1681,6 +1753,8 @@ MonoBehaviour:
   speed: 10
   screenPadding: 0.5
   contactDamage: 1
+  shotClip: {fileID: 8300000, guid: 4c35ca057e93f0f4b8fabe80b43bd775, type: 3}
+  hitClip: {fileID: 8300000, guid: 8eb2cce58bcfbeb4cb0625348ea8c0d3, type: 3}
 --- !u!114 &1023304217
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1762,6 +1836,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 661645451}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1076478200
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 739945893534668505, guid: daa885e3f9a528b4d9cf3c5bc162e52f, type: 3}
+      propertyPath: m_Name
+      value: AudioManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 8172464146218011510, guid: daa885e3f9a528b4d9cf3c5bc162e52f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 409.81345
+      objectReference: {fileID: 0}
+    - target: {fileID: 8172464146218011510, guid: daa885e3f9a528b4d9cf3c5bc162e52f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 227.71178
+      objectReference: {fileID: 0}
+    - target: {fileID: 8172464146218011510, guid: daa885e3f9a528b4d9cf3c5bc162e52f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8172464146218011510, guid: daa885e3f9a528b4d9cf3c5bc162e52f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8172464146218011510, guid: daa885e3f9a528b4d9cf3c5bc162e52f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8172464146218011510, guid: daa885e3f9a528b4d9cf3c5bc162e52f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8172464146218011510, guid: daa885e3f9a528b4d9cf3c5bc162e52f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8172464146218011510, guid: daa885e3f9a528b4d9cf3c5bc162e52f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8172464146218011510, guid: daa885e3f9a528b4d9cf3c5bc162e52f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8172464146218011510, guid: daa885e3f9a528b4d9cf3c5bc162e52f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: daa885e3f9a528b4d9cf3c5bc162e52f, type: 3}
 --- !u!1 &1214591999
 GameObject:
   m_ObjectHideFlags: 0
@@ -1774,6 +1905,7 @@ GameObject:
   - component: {fileID: 1214592003}
   - component: {fileID: 1214592002}
   - component: {fileID: 1214592001}
+  - component: {fileID: 1214592004}
   m_Layer: 5
   m_Name: 'ResumeButton '
   m_TagString: Untagged
@@ -1895,6 +2027,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1214591999}
   m_CullTransparentMesh: 1
+--- !u!114 &1214592004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1214591999}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7578bc311e5e18a4cbc05f086268a472, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSound
 --- !u!1 &1259160687
 GameObject:
   m_ObjectHideFlags: 0
@@ -2638,6 +2782,7 @@ GameObject:
   - component: {fileID: 1956575568}
   - component: {fileID: 1956575567}
   - component: {fileID: 1956575566}
+  - component: {fileID: 1956575569}
   m_Layer: 5
   m_Name: MenuButton
   m_TagString: Untagged
@@ -2759,6 +2904,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1956575564}
   m_CullTransparentMesh: 1
+--- !u!114 &1956575569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1956575564}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7578bc311e5e18a4cbc05f086268a472, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSound
 --- !u!1 &1963176043
 GameObject:
   m_ObjectHideFlags: 0
@@ -3067,3 +3224,5 @@ SceneRoots:
   - {fileID: 705646282}
   - {fileID: 121460883}
   - {fileID: 4729100004822827355}
+  - {fileID: 1076478200}
+  - {fileID: 177149189}

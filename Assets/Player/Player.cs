@@ -20,6 +20,10 @@ public class TwinBee : MonoBehaviour
     [Header("Combat")]
     [SerializeField] private int contactDamage = 1; // damage inflicted to enemy on contact
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip shotClip;
+    [SerializeField] private AudioClip hitClip;
+
     private Health health;
     private Camera mainCamera;
 
@@ -50,19 +54,13 @@ public class TwinBee : MonoBehaviour
         health.OnDied += HandleDeath;
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
     private void Update()
     {
         if (mustShot)
         {
             mustShot = false;
             Instantiate(shotPrefab, shotPosition.position, Quaternion.identity);
+            AudioManager.Instance.PlaySfx(shotClip);
         }
 
         transform.position += (Vector3)(rawMovement * speed) * Time.deltaTime;
@@ -112,15 +110,21 @@ public class TwinBee : MonoBehaviour
         gameObject.SetActive(false);
     }
 
+    private void TakeHit(int damage)
+    {
+        health.TakeDamage(damage);
+        AudioManager.Instance.PlaySfx(hitClip);
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.TryGetComponent(out Enemy enemy))
         {
-            health.TakeDamage(enemy.ContactDamage);
+            TakeHit(enemy.ContactDamage);
         }
         else if (other.TryGetComponent(out Shot shot) && CompareTag(shot.TargetTag))
         {
-            health.TakeDamage(shot.Damage);
+            TakeHit(shot.Damage);
         }
     }
 }

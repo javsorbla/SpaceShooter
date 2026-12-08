@@ -10,6 +10,9 @@ public class Enemy : MonoBehaviour
     [Header("Combat")]
     [SerializeField] private int contactDamage = 1; // damage inflicted to player on contact
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip hitClip;
+
     private Health health;
 
     public int ContactDamage => contactDamage;
@@ -42,11 +45,11 @@ public class Enemy : MonoBehaviour
     {
         if (other.TryGetComponent(out TwinBee player))
         {
-            health.TakeDamage(player.ContactDamage);
+            TakeHit(player.ContactDamage);
         }
         else if (other.TryGetComponent(out Shot shot) && CompareTag(shot.TargetTag))
         {
-            health.TakeDamage(shot.Damage);
+            TakeHit(shot.Damage);
         }
     }
 
@@ -54,5 +57,11 @@ public class Enemy : MonoBehaviour
     {
         GameManager.Instance.AddScore(scoreValue);
         Destroy(gameObject);
+    }
+
+    private void TakeHit(int damage)
+    {
+        health.TakeDamage(damage);
+        AudioManager.Instance.PlaySfx(hitClip);
     }
 }
