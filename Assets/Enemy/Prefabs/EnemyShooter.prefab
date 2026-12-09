@@ -251,7 +251,7 @@ MonoBehaviour:
   - {fileID: 2626396173662191061, guid: 274adac1970f40b43acb26209c50837f, type: 3}
   - {fileID: 3485021137925126734, guid: 057e64d106e1025428af7858a19d0625, type: 3}
   - {fileID: 3859330568292697314, guid: e15ed54e7f5e42f45ad6c443de369b8f, type: 3}
-  dropChance: 0.45
+  dropChance: 0.6
   hitClip: {fileID: 8300000, guid: 586632fc1aa7122419d4d211208bc20b, type: 3}
   explosionPrefab: {fileID: 8307356637810782827, guid: 772dbb305710c1a4b8222ecd39cb9cc1, type: 3}
 --- !u!50 &3357216757915049637
@@ -321,8 +321,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyShooter
   shotPrefab: {fileID: 4054535727336818681, guid: 7826b27435b99b444ae58a7505a6bc3d, type: 3}
   shotPosition: {fileID: 1269314342284911767}
-  fireInterval: 1.5
-  firstShotDelay: 1
+  fireInterval: 0.6
+  firstShotDelay: 0.25
   shotClip: {fileID: 8300000, guid: b532b7b4714830c41bd70d0936700a4a, type: 3}
 --- !u!114 &5738875626998132148
 MonoBehaviour:
