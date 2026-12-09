@@ -48,6 +48,9 @@ TagManager:
   - name: Player
     uniqueID: 786320315
     locked: 0
+  - name: PowerUp
+    uniqueID: 884847431
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []

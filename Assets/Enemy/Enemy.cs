@@ -10,6 +10,10 @@ public class Enemy : MonoBehaviour
     [Header("Combat")]
     [SerializeField] private int contactDamage = 1; // damage inflicted to player on contact
 
+    [Header("Drops")]
+    [SerializeField] private GameObject[] dropPrefabs;
+    [SerializeField, Range(0f, 1f)] private float dropChance = 0.45f;
+
     [Header("Audio")]
     [SerializeField] private AudioClip hitClip;
 
@@ -46,7 +50,7 @@ public class Enemy : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.TryGetComponent(out TwinBee player))
+        if (other.TryGetComponent(out Player player))
         {
             TakeHit(player.ContactDamage);
         }
@@ -58,8 +62,19 @@ public class Enemy : MonoBehaviour
 
     private void HandleDeath()
     {
+        Instantiate(explosionPrefab, transform.position, Quaternion.identity);
         GameManager.Instance.AddScore(scoreValue);
+        TryDropPowerUp();
         Destroy(gameObject);
+    }
+
+    private void TryDropPowerUp()
+    {
+        if (dropPrefabs.Length == 0) return;
+        if (Random.value >= dropChance) return;
+
+        GameObject prefab = dropPrefabs[Random.Range(0, dropPrefabs.Length)];
+        Instantiate(prefab, transform.position, Quaternion.identity);
     }
 
     private void TakeHit(int damage)

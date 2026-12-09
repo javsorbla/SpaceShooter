@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class TwinBee : MonoBehaviour
+public class Player : MonoBehaviour
 {
     [Header("Shot")]
     [SerializeField] GameObject shotPrefab;
@@ -19,6 +19,13 @@ public class TwinBee : MonoBehaviour
 
     [Header("Combat")]
     [SerializeField] private int contactDamage = 1; // damage inflicted to enemy on contact
+
+    [Header("Power-ups")]
+    [SerializeField] private Shield shield;
+    [SerializeField] private TripleShot tripleShot;
+    [SerializeField] private float tripleShotAngle = 15f;
+    [SerializeField] private int lifeHealAmount = 1;
+    [SerializeField] private int fullHealthBonusScore = 500;
 
     [Header("Audio")]
     [SerializeField] private AudioClip shotClip;
@@ -62,8 +69,7 @@ public class TwinBee : MonoBehaviour
         if (mustShot)
         {
             mustShot = false;
-            Instantiate(shotPrefab, shotPosition.position, Quaternion.identity);
-            AudioManager.Instance.PlaySfx(shotClip);
+            Fire();
         }
 
         transform.position += (Vector3)(rawMovement * speed) * Time.deltaTime;
@@ -96,6 +102,25 @@ public class TwinBee : MonoBehaviour
         mustShot = true;
     }
 
+    private void Fire()
+    {
+        SpawnShot(0f);
+
+        if (tripleShot.IsActive)
+        {
+            SpawnShot(tripleShotAngle);
+            SpawnShot(-tripleShotAngle);
+        }
+
+        AudioManager.Instance.PlaySfx(shotClip);
+    }
+
+    private void SpawnShot(float angle)
+    {
+        Instantiate(shotPrefab, shotPosition.position, Quaternion.Euler(0f, 0f, angle));
+    }
+
+
     private void ClampToScreen()
     {
         Vector3 min = mainCamera.ViewportToWorldPoint(new Vector3(0, 0, 0));
@@ -116,8 +141,42 @@ public class TwinBee : MonoBehaviour
 
     private void TakeHit(int damage)
     {
+        if (shield.IsActive)
+        {
+            shield.Absorb();
+            return;
+        }
+
         health.TakeDamage(damage);
         AudioManager.Instance.PlaySfx(hitClip);
+    }
+
+    private void Collect(PowerUp powerUp)
+    {
+        switch (powerUp.Type)
+        {
+            case PowerUpType.Life:
+                CollectLife();
+                break;
+            case PowerUpType.Shield:
+                shield.Activate(powerUp.Duration);
+                break;
+            case PowerUpType.TripleShot:
+                tripleShot.Activate(powerUp.Duration);
+                break;
+        }
+    }
+
+    private void CollectLife()
+    {
+        if (health.CurrentHealth < health.MaxHealth)
+        {
+            health.Heal(lifeHealAmount);
+        }
+        else
+        {
+            GameManager.Instance.AddScore(fullHealthBonusScore);
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -129,6 +188,10 @@ public class TwinBee : MonoBehaviour
         else if (other.TryGetComponent(out Shot shot) && CompareTag(shot.TargetTag))
         {
             TakeHit(shot.Damage);
+        }
+        else if (other.TryGetComponent(out PowerUp powerUp))
+        {
+            Collect(powerUp);
         }
     }
 }
