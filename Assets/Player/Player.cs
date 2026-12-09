@@ -24,6 +24,9 @@ public class TwinBee : MonoBehaviour
     [SerializeField] private AudioClip shotClip;
     [SerializeField] private AudioClip hitClip;
 
+    [Header("Effects")]
+    [SerializeField] private GameObject deathEffectPrefab;
+
     private Health health;
     private Camera mainCamera;
 
@@ -106,6 +109,7 @@ public class TwinBee : MonoBehaviour
 
     private void HandleDeath()
     {
+        Instantiate(deathEffectPrefab, transform.position, Quaternion.identity);
         GameManager.Instance.TriggerGameOver();
         gameObject.SetActive(false);
     }

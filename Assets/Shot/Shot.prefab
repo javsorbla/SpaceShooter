@@ -208,7 +208,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shot
   speed: 20
-  lifetime: 5
+  lifeTime: 5
+  damage: 1
+  targetTag: Enemy
+  impactPrefab: {fileID: 8307356637810782827, guid: 4ef8b3b212adce941bad78fb3afe9adf, type: 3}
 --- !u!50 &7127736044980148857
 Rigidbody2D:
   serializedVersion: 5

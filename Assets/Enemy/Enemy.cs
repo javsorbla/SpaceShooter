@@ -13,6 +13,9 @@ public class Enemy : MonoBehaviour
     [Header("Audio")]
     [SerializeField] private AudioClip hitClip;
 
+    [Header("Effects")]
+    [SerializeField] private GameObject explosionPrefab;
+
     private Health health;
 
     public int ContactDamage => contactDamage;
@@ -62,6 +65,7 @@ public class Enemy : MonoBehaviour
     private void TakeHit(int damage)
     {
         health.TakeDamage(damage);
+        Instantiate(explosionPrefab, transform.position, Quaternion.identity);
         AudioManager.Instance.PlaySfx(hitClip);
     }
 }

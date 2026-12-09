@@ -214,6 +214,7 @@ MonoBehaviour:
   scoreValue: 100
   contactDamage: 1
   hitClip: {fileID: 8300000, guid: 586632fc1aa7122419d4d211208bc20b, type: 3}
+  explosionPrefab: {fileID: 8307356637810782827, guid: 772dbb305710c1a4b8222ecd39cb9cc1, type: 3}
 --- !u!50 &3357216757915049637
 Rigidbody2D:
   serializedVersion: 5

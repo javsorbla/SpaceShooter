@@ -7,6 +7,9 @@ public class Shot : MonoBehaviour
     [SerializeField] private int damage = 1;
     [SerializeField] private string targetTag = "Enemy";
 
+    [Header("Effects")]
+    [SerializeField] private GameObject impactPrefab;
+
     public int Damage => damage;
     public string TargetTag => targetTag;
 
@@ -24,6 +27,7 @@ public class Shot : MonoBehaviour
     {
         if (!other.CompareTag(targetTag)) return;
 
+        Instantiate(impactPrefab, transform.position, Quaternion.identity);
         Destroy(gameObject);
     }
 }
