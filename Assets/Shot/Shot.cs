@@ -20,7 +20,7 @@ public class Shot : MonoBehaviour
 
     private void Update()
     {
-        transform.position += Vector3.up * speed * Time.deltaTime;
+        transform.position += transform.up * speed * Time.deltaTime;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
