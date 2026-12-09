@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Audio;
+using System.Collections.Generic;
 
 public class AudioManager : MonoBehaviour
 {
@@ -13,9 +14,12 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioSource musicSource;
     [SerializeField] private AudioSource sfxSource;
     [SerializeField] private AudioClip buttonClickClip;
+    [SerializeField] private float minTimeBetweenSameClip = 0.05f;
 
     public float MusicVolume { get; private set; }
     public float SfxVolume { get; private set; }
+
+    private readonly Dictionary<AudioClip, float> lastPlayTimes = new Dictionary<AudioClip, float>();
 
     private void Awake()
     {
@@ -54,6 +58,14 @@ public class AudioManager : MonoBehaviour
     {
         if (clip == null) return;
 
+        float now = Time.unscaledTime;
+
+        if (lastPlayTimes.TryGetValue(clip, out float lastTime) && now - lastTime < minTimeBetweenSameClip)
+        {
+            return;
+        }
+
+        lastPlayTimes[clip] = now;
         sfxSource.PlayOneShot(clip);
     }
 
