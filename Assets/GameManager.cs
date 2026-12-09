@@ -6,6 +6,7 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     public int Score { get; private set; }
+    public int Kills { get; private set; }
     public bool IsGameOver { get; private set; }
     public bool IsPaused { get; private set; }
 
@@ -36,6 +37,12 @@ public class GameManager : MonoBehaviour
         if (IsGameOver) return;
         Score += amount;
         OnScoreChanged?.Invoke(Score);
+    }
+
+    public void RegisterKill()
+    {
+        if (IsGameOver) return;
+        Kills++;
     }
 
     public void TriggerGameOver()

@@ -1294,10 +1294,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9832189c5773c8743abe7df06622080f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyInstantiator
-  enemyPrefab: {fileID: 7534029607981654448, guid: 13bcd4f3a1e14e04dab6da90ce9101d5, type: 3}
+  enemies:
+  - prefab: {fileID: 7534029607981654448, guid: 13bcd4f3a1e14e04dab6da90ce9101d5, type: 3}
+    weight: 4
+  - prefab: {fileID: 7534029607981654448, guid: c6fbfc7976953c7408e3595e2af43c5d, type: 3}
+    weight: 4
+  - prefab: {fileID: 7534029607981654448, guid: b0350c38f26667947b755a9632a01686, type: 3}
+    weight: 3
+  - prefab: {fileID: 7534029607981654448, guid: c45a15a21f42bf3459af8b905fbc6be3, type: 3}
+    weight: 2
   topLeft: {fileID: 2143450243}
   bottomRight: {fileID: 1037863083}
-  timeBetweenEnemies: 2
+  startInterval: 2
+  minInterval: 0.5
+  intervalReductionPerKill: 0.05
 --- !u!4 &661645451
 Transform:
   m_ObjectHideFlags: 0
@@ -2336,7 +2346,7 @@ Transform:
   m_GameObject: {fileID: 1037863082}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 12.03, y: -4.59, z: 0}
+  m_LocalPosition: {x: 12.03, y: 1.14, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
