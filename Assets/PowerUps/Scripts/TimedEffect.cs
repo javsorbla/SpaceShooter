@@ -4,10 +4,13 @@ public abstract class TimedEffect : MonoBehaviour
 {
     public bool IsActive { get; private set; }
     public float RemainingTime { get; private set; }
+    public float TotalDuration { get; private set; }
+    public float Progress => TotalDuration > 0f ? RemainingTime / TotalDuration : 0f;
 
     public void Activate(float duration)
     {
         RemainingTime = duration;
+        TotalDuration = duration;
 
         if (IsActive) return;
 
