@@ -11,7 +11,6 @@ public class Player : MonoBehaviour
     [Header("Inputs")]
     [SerializeField] private InputActionReference move;
     [SerializeField] private InputActionReference shot;
-    [SerializeField] private InputActionReference bomb;
 
     [Header("Movement")]
     [SerializeField] private float speed = 10f;
@@ -54,7 +53,6 @@ public class Player : MonoBehaviour
     {
         move.action.Enable();
         shot.action.Enable();
-        bomb.action.Enable();
 
         move.action.performed += OnMove;
         move.action.started += OnMove;
@@ -69,7 +67,6 @@ public class Player : MonoBehaviour
     {
         move.action.Disable();
         shot.action.Disable();
-        bomb.action.Disable();
 
         move.action.performed -= OnMove;
         move.action.started -= OnMove;

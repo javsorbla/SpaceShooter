@@ -27,16 +27,6 @@
                     "priority": 0
                 },
                 {
-                    "name": "Bomb",
-                    "type": "Button",
-                    "id": "325b01d2-2c10-438a-bc0c-0f69a3db67d2",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
                     "name": "Pause",
                     "type": "Button",
                     "id": "41c699f2-4d25-4e12-8bda-06d831a81b90",
@@ -133,28 +123,6 @@
                     "processors": "",
                     "groups": "",
                     "action": "Shot",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "f03ab6e3-5150-4079-8226-5f3a13c597ba",
-                    "path": "<Gamepad>/buttonNorth",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Bomb",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "e119c835-75ca-43fa-8cb4-7174267b99ae",
-                    "path": "<Keyboard>/space",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Bomb",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
