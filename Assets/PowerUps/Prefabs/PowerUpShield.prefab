@@ -121,7 +121,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerUp
   type: 1
-  duration: 6
+  duration: 5
   fallSpeed: 2
   lifetime: 6
   pickupClip: {fileID: 8300000, guid: 86d7f4c454f605b4b85a9729e316441a, type: 3}

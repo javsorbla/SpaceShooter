@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 7026238876304036462}
   - component: {fileID: 5992730286221699672}
   m_Layer: 0
-  m_Name: Circle
+  m_Name: Laser
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -207,7 +207,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f53f42fc02a8c3d47a09104a0b9e02be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shot
-  speed: 20
+  speed: 15
   lifeTime: 5
   damage: 1
   targetTag: Enemy
