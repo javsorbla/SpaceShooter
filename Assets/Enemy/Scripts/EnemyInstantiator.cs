@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 
 public class EnemyInstantiator : MonoBehaviour
@@ -10,52 +9,27 @@ public class EnemyInstantiator : MonoBehaviour
 
     [Header("Difficulty")]
     [SerializeField] private float startInterval = 2f;
-    [SerializeField] private float minInterval = 0.2f;
-    [SerializeField] private float intervalReductionPerKill = 1f;
+    [SerializeField] private float minInterval = 0.5f;
+    [SerializeField] private float intervalReductionPerKill = 0.05f;
 
-    private Coroutine spawnRoutine;
-
-    private void OnEnable()
-    {
-        GameManager.OnGameOver += StopSpawning;
-    }
-
-    private void OnDisable()
-    {
-        GameManager.OnGameOver -= StopSpawning;
-    }
-
-    private void Start()
-    {
-        spawnRoutine = StartCoroutine(InstantiateCoroutine());
-    }
-
-    private void StopSpawning()
-    {
-        if (spawnRoutine == null) return;
-
-        StopCoroutine(spawnRoutine);
-        spawnRoutine = null;
-    }
-
-    private IEnumerator InstantiateCoroutine()
-    {
-        while (true)
-        {
-            yield return new WaitForSeconds(CurrentInterval());
-
-            float randX = Random.Range(topLeft.position.x, bottomRight.position.x);
-            float randY = Random.Range(topLeft.position.y, bottomRight.position.y);
-
-            Vector3 instantiationPosition = new Vector3(randX, randY, 0f);
-
-            Instantiate(PickEnemy(), instantiationPosition, Quaternion.identity);
-        }
-    }
-    private float CurrentInterval()
+    public float CurrentInterval()
     {
         float reduction = GameManager.Instance.Kills * intervalReductionPerKill;
         return Mathf.Max(minInterval, startInterval - reduction);
+    }
+
+    public void SpawnRandomEnemy()
+    {
+        if (enemies.Length == 0)
+        {
+            Debug.LogError("EnemyInstantiator has no enemies assigned.", this);
+            return;
+        }
+
+        float randX = Random.Range(topLeft.position.x, bottomRight.position.x);
+        float randY = Random.Range(topLeft.position.y, bottomRight.position.y);
+
+        Instantiate(PickEnemy(), new Vector3(randX, randY, 0f), Quaternion.identity);
     }
 
     private GameObject PickEnemy()

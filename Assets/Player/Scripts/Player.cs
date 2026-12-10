@@ -1,17 +1,17 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
     [Header("Shot")]
-    [SerializeField] GameObject shotPrefab;
-    [SerializeField] Transform shotPosition;
+    [SerializeField] private GameObject shotPrefab;
+    [SerializeField] private Transform shotPosition;
+    [SerializeField] private float tripleShotAngle = 15f;
 
     [Header("Inputs")]
-    [SerializeField] InputActionReference move;
-    [SerializeField] InputActionReference shot;
-    [SerializeField] InputActionReference bomb;
+    [SerializeField] private InputActionReference move;
+    [SerializeField] private InputActionReference shot;
+    [SerializeField] private InputActionReference bomb;
 
     [Header("Movement")]
     [SerializeField] private float speed = 10f;
@@ -19,11 +19,11 @@ public class Player : MonoBehaviour
 
     [Header("Combat")]
     [SerializeField] private int contactDamage = 1; // damage inflicted to enemy on contact
+    [SerializeField] private float invulnerabilityDuration = 0.5f;
 
     [Header("Power-ups")]
     [SerializeField] private Shield shield;
     [SerializeField] private TripleShot tripleShot;
-    [SerializeField] private float tripleShotAngle = 15f;
     [SerializeField] private int lifeHealAmount = 1;
     [SerializeField] private int fullHealthBonusScore = 500;
 
@@ -34,20 +34,21 @@ public class Player : MonoBehaviour
     [Header("Effects")]
     [SerializeField] private GameObject deathEffectPrefab;
 
+    public int ContactDamage => contactDamage;
+
     private Health health;
     private Camera mainCamera;
+    private Vector2 rawMovement;
+    private bool mustShot;
+    private float invulnerableUntil;
 
-    Vector2 rawMovement;
-    bool mustShot;
-
-    public int ContactDamage => contactDamage;
+    private bool IsInvulnerable => Time.time < invulnerableUntil;
 
     private void Awake()
     {
         health = GetComponent<Health>();
         mainCamera = Camera.main;
     }
-
 
     private void OnEnable()
     {
@@ -62,18 +63,6 @@ public class Player : MonoBehaviour
         shot.action.started += OnShot;
 
         health.OnDied += HandleDeath;
-    }
-
-    private void Update()
-    {
-        if (mustShot)
-        {
-            mustShot = false;
-            Fire();
-        }
-
-        transform.position += (Vector3)(rawMovement * speed) * Time.deltaTime;
-        ClampToScreen();
     }
 
     private void OnDisable()
@@ -91,6 +80,38 @@ public class Player : MonoBehaviour
         health.OnDied -= HandleDeath;
     }
 
+    private void Update()
+    {
+        if (mustShot)
+        {
+            mustShot = false;
+            Fire();
+        }
+
+        transform.position += (Vector3)(rawMovement * speed) * Time.deltaTime;
+        ClampToScreen();
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.TryGetComponent(out Enemy enemy))
+        {
+            TakeHit(enemy.ContactDamage);
+        }
+        else if (other.TryGetComponent(out Boss boss))
+        {
+            TakeHit(boss.ContactDamage);
+        }
+        else if (other.TryGetComponent(out Shot enemyShot) && CompareTag(enemyShot.TargetTag))
+        {
+            TakeHit(enemyShot.Damage);
+        }
+        else if (other.TryGetComponent(out PowerUp powerUp))
+        {
+            Collect(powerUp);
+        }
+    }
+
     private void OnMove(InputAction.CallbackContext context)
     {
         rawMovement = context.ReadValue<Vector2>();
@@ -99,6 +120,7 @@ public class Player : MonoBehaviour
     private void OnShot(InputAction.CallbackContext context)
     {
         if (GameManager.Instance.IsPaused) return;
+
         mustShot = true;
     }
 
@@ -120,27 +142,12 @@ public class Player : MonoBehaviour
         Instantiate(shotPrefab, shotPosition.position, Quaternion.Euler(0f, 0f, angle));
     }
 
-
-    private void ClampToScreen()
-    {
-        Vector3 min = mainCamera.ViewportToWorldPoint(new Vector3(0, 0, 0));
-        Vector3 max = mainCamera.ViewportToWorldPoint(new Vector3(1, 1, 0));
-
-        Vector3 pos = transform.position;
-        pos.x = Mathf.Clamp(pos.x, min.x + screenPadding, max.x - screenPadding);
-        pos.y = Mathf.Clamp(pos.y, min.y + screenPadding, max.y - screenPadding);
-        transform.position = pos;
-    }
-
-    private void HandleDeath()
-    {
-        Instantiate(deathEffectPrefab, transform.position, Quaternion.identity);
-        GameManager.Instance.TriggerGameOver();
-        gameObject.SetActive(false);
-    }
-
     private void TakeHit(int damage)
     {
+        if (IsInvulnerable) return;
+
+        invulnerableUntil = Time.time + invulnerabilityDuration;
+
         if (shield.IsActive)
         {
             shield.Absorb();
@@ -179,19 +186,21 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    private void ClampToScreen()
     {
-        if (other.TryGetComponent(out Enemy enemy))
-        {
-            TakeHit(enemy.ContactDamage);
-        }
-        else if (other.TryGetComponent(out Shot shot) && CompareTag(shot.TargetTag))
-        {
-            TakeHit(shot.Damage);
-        }
-        else if (other.TryGetComponent(out PowerUp powerUp))
-        {
-            Collect(powerUp);
-        }
+        Vector3 min = mainCamera.ViewportToWorldPoint(new Vector3(0, 0, 0));
+        Vector3 max = mainCamera.ViewportToWorldPoint(new Vector3(1, 1, 0));
+
+        Vector3 pos = transform.position;
+        pos.x = Mathf.Clamp(pos.x, min.x + screenPadding, max.x - screenPadding);
+        pos.y = Mathf.Clamp(pos.y, min.y + screenPadding, max.y - screenPadding);
+        transform.position = pos;
+    }
+
+    private void HandleDeath()
+    {
+        Instantiate(deathEffectPrefab, transform.position, Quaternion.identity);
+        GameManager.Instance.TriggerGameOver();
+        gameObject.SetActive(false);
     }
 }
